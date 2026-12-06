@@ -1,0 +1,94 @@
+html, body {
+            margin: 0;
+            padding: 0;
+}
+body {
+            font-weight: 700;
+			background-color: white; 
+            font-family: Times New Roman
+			; 
+            font-size: 100%;
+}
+h1 {
+            font-size: 200%; 
+            color: navy; 
+            text-align: center;
+}
+h1.veryimportant 
+	{ background-color:red;} /* works only on h1 tag */ 
+	.green{color:green;} 
+h2 {
+            font-size: 150%; 
+            color: red; 
+            padding-left: 15px;
+}
+p,ul,li,td {
+            color: black; 
+            text-align: justify;
+}
+a:link {
+            color: green;
+            text-decoration: underline;
+}
+a:visited {
+            color: gray;
+}
+a:hover {
+            color: red;
+            text-decoration: none;
+}
+a:active, a:focus {
+            color: red;
+} 
+
+ 
+    header { 
+      background-color: #8B4BDB; 
+      color: white; 
+      padding: 1em; 
+      text-align: center; 
+    } 
+ 
+    nav { 
+      display: flex; 
+      justify-content: space-around; 
+      background-color: #16D8F5; 
+	   padding: 0.5em; 
+    } 
+ 
+    nav a { 
+      text-decoration: none; 
+      color: white; 
+      padding: 0.5em 1em; 
+      border-radius: 4px; 
+      transition: background-color 0.3s; 
+    } 
+ 
+    nav a:hover { 
+      background-color: #777; 
+    } 
+ 
+    @media only screen and (max-width: 600px) { 
+      nav { 
+        flex-direction: column; 
+        align-items: center; 
+      } 
+ 
+      nav a { 
+        margin: 0.5em 0; 
+      } 
+    } 
+ 
+    section { 
+      padding: 2em; 
+    } 
+ 
+    footer { 
+      background-color: #333; 
+      color: white; 
+      text-align: center; 
+      padding: 1em; 
+      position: fixed; 
+      bottom: 0; 
+      width: 100%; 
+    } 

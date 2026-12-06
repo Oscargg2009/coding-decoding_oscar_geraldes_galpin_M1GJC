@@ -1,0 +1,181 @@
+<html>
+			<head>
+				<title>Cycling</title>
+				<meta name="author" content="Oscar Geraldes">
+				<meta charset="utf-8">
+				<link href="last.css" rel="stylesheet" type="text/css">
+				 <link href="animals.css" rel="stylesheet" type="text/css">
+				 <script src="DisplayAnimal.js"></script>
+			</head>
+			<body>
+<nav> 
+    <a href="index.html">Home</a> 
+    <a href="cycling.html">Articles</a> 
+    <a href="maps.html">Important places</a> 
+    <a href="football.html">Money rules the world</a> 
+  </nav>
+			<h1>Sports' events need to be related and I tried to do so during three years</h1>
+			<h2 class=green>I’d like to share three short articles with you that I wrote as part of my work at Plume.If you missed them, I hope you enjoy reading this! I’m also sharing an English summary so that everyone can enjoy it :)</h2> 
+				<style>
+  .conteneur {
+    text-align: center; /* centre le contenu horizontal */
+  }
+        /* Mise en forme simple du tableau */
+        table {
+            border-collapse: collapse; /* Supprime les espaces entre les bordures */
+            width: auto; /* Taille automatique selon le contenu */
+            margin-left: 200; /* Alignement au centre */
+			margin-right: 200; /* Alignement au centre */
+        }
+
+        /* Bordures et padding */
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center; /* Alignement du texte au centre*/
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+    <table>
+        <tr>
+            <th><img src=JO.jpg width="300" height="300"></th>
+            <th><img src=Surprise.jpg width="300" height="300"></th>
+			<td><img src=Pogacar.jpg width="300" height="300" ></th>
+        </tr>
+        <tr>
+            <td><b>Summary: The Milan-Cortina Games will host the Winter Olympic and Paralympic Games in February 2022. Delegations from Norway, Switzerland, France and the host nation are all determined to bring home as many medals as possible. The French team are particularly counting on the biathlon, where they consistently perform well at every competition.</b></td>
+            <td><b>Summary : The 2025–2026 football season was marked by some sensational achievements. A Portuguese second-tier club won the national cup, securing a place in European competition. In Switzerland, newly promoted Thun won the league against all odds, whilst Sofia finally reclaimed the Bulgarian league title and Swedish underdogs Mjällby created a sensation by also defying all the predictions</b></td>
+			<td><b>Summary: Tadej Pogacar rounded off his 2025 season in the finest possible way with a victory in the Tour of Lombardy, one of the five races considered to be the most gruelling and prestigious in road cycling. It is yet another trophy to add to his staggering list of achievements, from which only Milan–San Remo and Paris–Roubaix are missing.</b></td>
+		<tr>
+			<td><h1>Current Weather in Milano</h1>
+			<div id="weather"></div>
+ <script>
+ async function getWeather() {
+ const url = "https://api.open-meteo.com/v1/forecast?latitude=45.2801&longitude=09.1124&current_weather=true";
+ 
+ try {
+ const response = await fetch(url);
+ const data = await response.json(); // JSON parsing happens here
+ // Display temperature and wind speed
+ const weatherDiv = document.getElementById("weather");
+ weatherDiv.innerHTML = `
+ <p>Temperature: ${data.current_weather.temperature}°C</p>
+ <p>Wind Speed: ${data.current_weather.windspeed} km/h</p>
+ `;
+ } catch (error) {
+ console.error("Error fetching data:", error);
+ }
+ }
+window.onload = getWeather;
+ </script></td>
+ 
+ <td>
+ 
+<h1>Sport news</h1>
+
+    <div id="news">
+        News loading...
+    </div>
+
+    <script>
+        async function getNews() {
+
+            const apiKey = "BmILWw_4k9XQ4uwkKwCfxkMzutWKWqpcNLAyBRtsLWTyEsL5";
+
+            const url = "https://api.currentsapi.services/v2/latest-news?category=sport&language=en&page_size=10";
+
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        "Authorization": "Bearer " + apiKey
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Erreur API : " + response.status);
+                }
+
+                const data = await response.json();
+
+                const newsDiv = document.getElementById("news");
+                newsDiv.innerHTML = "";
+
+                data.news.forEach(article => {
+
+                    const articleDiv = document.createElement("div");
+
+                    const title = document.createElement("h3");
+                    const link = document.createElement("a");
+
+                    link.href = article.url;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.textContent = article.title;
+
+                    title.appendChild(link);
+
+                    const description = document.createElement("p");
+                    description.textContent = article.description || "";
+
+                    articleDiv.appendChild(title);
+                    articleDiv.appendChild(description);
+
+                    newsDiv.appendChild(articleDiv);
+                });
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById("news").textContent =
+                    "Erreur lors du chargement des actualités.";
+            }
+        }
+
+        window.addEventListener("load", getNews);
+    </script> 
+ </td>
+ <td>
+ 
+<h1>I love sport journalism but also a certain animal... Can you guess wich one ?</h1>
+ 
+    <div id="div1">
+
+        <img src="cat.jpg" alt="A cat">
+
+        <p>
+            Cats are not my favourite.
+            In fact, I'm allergic to them...
+        </p>
+    </div>
+
+    <div id="div2">
+
+        <img src="corgy.webp" alt="A corgi">
+
+        <p>
+            I love dogs, I cannot imagine my life without them!
+        </p>
+    </div>
+
+    <p>
+        <b>
+            I am curious, do we share the same opinion
+            about cats and dogs?
+        </b>
+    </p>
+
+    <input type="radio" name="animal" value="cats">
+    Cats
+
+    <input type="radio" name="animal" value="dogs">
+    Dogs
+
+
+    <button onclick="DisplayAnimal()">Check</button>
+
+ </td>
+	</table>
+<script src="footer.js"></script> 
+</body>
+</html>

@@ -1,0 +1,1 @@
+document.write('<footer>&copy; 2026 Oscar Geraldes--Galpin</footer>') 
